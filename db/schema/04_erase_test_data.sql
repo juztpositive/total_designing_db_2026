@@ -3,17 +3,17 @@ create or replace procedure erase_test_data()
 language plpgsql
 as $$
 begin
-    delete from COURIER_PAY;
-    delete from REVIEW;
-    delete from PAYMENT;
-    delete from ORDER_STRUCTURE;
-    delete from "ORDER";
-    delete from PRODUCT;
-    delete from PRODUCT_CATEGORY;
-    delete from RESTAURANT;
-    delete from CLIENT_ADDRESS;
-    delete from CLIENT;
-    delete from COURIER;
-    delete from ADDRESS;
+    delete from courier_pay;
+    delete from review;
+    delete from payment;
+    delete from order_structure;
+    delete from "order";
+    delete from product;
+    delete from product_category;
+    delete from restaurant;
+    delete from client_address;
+    delete from client;
+    delete from courier;
+    delete from address;
 end;
 $$;

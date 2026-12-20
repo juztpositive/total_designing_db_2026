@@ -11,7 +11,7 @@ language sql
 as $$
     with delivered as (
         select o.order_id, o.restaurant_id, o.client_id, o.total_amount
-        from "ORDER" o
+        from "order" o
         where o.status = 'доставлен'
     ),
     rest_agg as (
@@ -21,7 +21,7 @@ as $$
     prod_agg as (
         select d.restaurant_id, os.product_id, sum(os.quantity) qty
         from delivered d
-        join ORDER_STRUCTURE os on os.order_id = d.order_id
+        join order_structure os on os.order_id = d.order_id
         group by d.restaurant_id, os.product_id
     ),
     best_prod as (
@@ -41,10 +41,10 @@ as $$
            ra.total_amount,
            ra.avg_amount,
            c.login
-    from RESTAURANT r
+    from restaurant r
     left join rest_agg ra on ra.restaurant_id = r.restaurant_id
     left join best_prod bp on bp.restaurant_id = r.restaurant_id
-    left join PRODUCT p on p.product_id = bp.product_id
+    left join product p on p.product_id = bp.product_id
     left join best_client bc on bc.restaurant_id = r.restaurant_id
-    left join CLIENT c on c.client_id = bc.client_id;
+    left join client c on c.client_id = bc.client_id;
 $$;

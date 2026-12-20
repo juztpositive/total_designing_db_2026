@@ -11,17 +11,17 @@ declare
     v_salary numeric;
     v_new_coef numeric;
 begin
-    for v_courier in select courier_id, coefficient, status from COURIER loop
+    for v_courier in select courier_id, coefficient, status from courier loop
         select count(*), coalesce(sum(commission), 0)
         into v_delivered, v_sum
-        from "ORDER"
+        from "order"
         where courier_id = v_courier.courier_id
           and status = 'доставлен'
           and date_trunc('month', order_timestamp) = date_trunc('month', current_date);
 
         v_salary := round(v_courier.coefficient * v_sum, 2);
 
-        insert into COURIER_PAY (year, month, courier_id, amount, coefficient_used)
+        insert into courier_pay (year, month, courier_id, amount, coefficient_used)
         values (v_year, v_mon, v_courier.courier_id, v_salary, v_courier.coefficient)
         on conflict (year, month, courier_id) do update
         set amount = excluded.amount,
@@ -35,7 +35,7 @@ begin
         end;
 
         if v_courier.status <> 'уволен' then
-            update COURIER set coefficient = v_new_coef
+            update courier set coefficient = v_new_coef
             where courier_id = v_courier.courier_id;
         end if;
     end loop;
